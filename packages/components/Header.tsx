@@ -19,7 +19,7 @@ export default function Header() {
       <div className="text-lg font-bold text-primary">⚡ WebTemplate</div>
 
       <div className="flex items-center gap-3">
-          {/*  */}
+          {/* Account Select */}
           <AccountSelect accountList={[]} />
 
           {/* Các dropdown phụ */}

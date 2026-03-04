@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState, useEffect } from "react";
 import { ColDef, GridReadyEvent } from "ag-grid-community";
 import type { AgGridReact } from "ag-grid-react";
 import BaseFormAgGrid from "@/packages/core/BaseComponent/BaseFormAGGrid";
 import { formatNumber } from "@/packages/utils/formatNumber";
+import { useSocket } from "@/packages/hooks/useSocket";
+import { useSocketContext } from "@/packages/core/Providers/SocketProvider";
+import { Badge, Button } from "antd";
 
 const PRICE_FIELDS = [
   "bid3","bid2","bid1",
@@ -49,6 +52,29 @@ function createRowData() {
 export default function FinanceIBoard() {
   const gridRef = useRef<AgGridReact<any>>(null);
   const [rowData, setRowData] = useState(createRowData());
+  
+  // WebSocket connection for market data
+  const { marketStatus, isMarketConnected, connectMarket, disconnectMarket } = useSocketContext();
+  const { lastMessage } = useSocket("market", "market_data");
+
+  // Handle real-time market data from WebSocket
+  useEffect(() => {
+    if (!lastMessage || !gridRef.current) return;
+
+    const api = gridRef.current.api;
+    if (!api) return;
+
+    // Update specific stock data
+    const { code, ...updates } = lastMessage as any;
+    
+    api.forEachNode((node) => {
+      if (node.data.code === code) {
+        Object.entries(updates).forEach(([field, value]) => {
+          node.setDataValue(field, value);
+        });
+      }
+    });
+  }, [lastMessage]);
 
   const columnDefs = useMemo<ColDef[]>(
     () => [
@@ -143,8 +169,42 @@ export default function FinanceIBoard() {
 
 
   return (
-    <div className="w-full h-full">
-      <BaseFormAgGrid ref={gridRef} rowData={rowData} columnDefs={columnDefs} defaultColDef={defaultColDef} onGridReady={onGridReady} autoFitColumns pagination={false} />
+    <div className="w-full h-full flex flex-col">
+      <div className="flex items-center justify-between px-4 py-2 bg-card border-b">
+        <h3 className="text-sm font-semibold">Bảng giá chứng khoán</h3>
+        <div className="flex items-center gap-3">
+          <Badge 
+            status={isMarketConnected ? "success" : "error"} 
+            text={
+              marketStatus === "connecting" ? "Đang kết nối..." :
+              marketStatus === "connected" ? "Real-time" :
+              marketStatus === "error" ? "Lỗi kết nối" :
+              "Chưa kết nối"
+            }
+          />
+          {!isMarketConnected && (
+            <Button size="small" type="primary" onClick={connectMarket}>
+              Kết nối
+            </Button>
+          )}
+          {isMarketConnected && (
+            <Button size="small" danger onClick={disconnectMarket}>
+              Ngắt
+            </Button>
+          )}
+        </div>
+      </div>
+      <div className="flex-1">
+        <BaseFormAgGrid 
+          ref={gridRef} 
+          rowData={rowData} 
+          columnDefs={columnDefs} 
+          defaultColDef={defaultColDef} 
+          onGridReady={onGridReady} 
+          autoFitColumns 
+          pagination={false} 
+        />
+      </div>
     </div>
   );
 }
