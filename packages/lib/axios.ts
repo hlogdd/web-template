@@ -16,6 +16,25 @@ export type ApiResponse<T = any> = AxiosResponse<T>;
 const pendingMutationRequests = new Set<string>();
 
 /* ===============================
+    Interceptor Request
+================================*/
+api.interceptors.request.use(
+  (config) => {
+    // Add token to headers if available
+    if (typeof window !== "undefined") {
+      const token = localStorage.getItem("token");
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+/* ===============================
     Interceptor Response
 ================================*/
 api.interceptors.response.use(
@@ -30,6 +49,12 @@ api.interceptors.response.use(
     if (status === 401) {
       // Token hết hạn hoặc chưa đăng nhập
       if (typeof window !== "undefined") {
+        // Clear auth data
+        localStorage.removeItem("token");
+        localStorage.removeItem("userInfo");
+        localStorage.removeItem("refreshToken");
+        localStorage.removeItem("tokenExpiration");
+
         const from = window.location.pathname;
         window.location.href = `/login?from=${encodeURIComponent(from)}`;
       }
@@ -151,6 +176,10 @@ export async function upload<T = any>(
 
 export const setAuthorization = (token: string) => {
   api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+};
+
+export const removeAuthorization = () => {
+  delete api.defaults.headers.common["Authorization"];
 };
 
 export const getLoggedinUser = () => {

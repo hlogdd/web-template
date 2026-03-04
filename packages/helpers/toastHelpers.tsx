@@ -1,13 +1,11 @@
 import { ReactNode } from "react";
 import { toast } from "sonner";
 
-export function showErrorToast(status?: string, message?: string) {
+export function showErrorToast(message: string, title?: string) {
   const content: ReactNode = (
     <div className="flex flex-col">
-      <span className="font-bold text-base">Thông báo</span>
-      <span>
-         {message}
-      </span>
+      <span className="font-bold text-base">{title || "Lỗi"}</span>
+      <span>{message}</span>
     </div>
   );
 
@@ -26,5 +24,31 @@ export function showInfoToast(title: string, message?: string) {
 
   toast.info(content, {
     className: "bg-blue-700 text-white border border-blue-500",
+  });
+}
+
+export function showSuccessToast(title: string, message?: string) {
+  const content: ReactNode = (
+    <div className="flex flex-col">
+      <span className="font-bold text-base">{title}</span>
+      {message && <span>{message}</span>}
+    </div>
+  );
+
+  toast.success(content, {
+    className: "bg-green-700 text-white border border-green-500",
+  });
+}
+
+export function showWarningToast(title: string, message?: string) {
+  const content: ReactNode = (
+    <div className="flex flex-col">
+      <span className="font-bold text-base">{title}</span>
+      {message && <span>{message}</span>}
+    </div>
+  );
+
+  toast.warning(content, {
+    className: "bg-yellow-600 text-white border border-yellow-500",
   });
 }

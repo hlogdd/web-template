@@ -5,6 +5,7 @@ import AntdProvider from "./AntdProvider";
 import { ThemeProvider } from "./ThemeProvider";
 import { LanguageProvider } from "./LanguageProvider";
 import { SocketProvider } from "./SocketProvider";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function AppProvider({ children }: { children: React.ReactNode }) {
   return (
@@ -12,7 +13,10 @@ export default function AppProvider({ children }: { children: React.ReactNode })
       <ReduxProvider>
         <LanguageProvider>
           <SocketProvider>
-            <AntdProvider>{children}</AntdProvider>
+            <AntdProvider>
+              {children}
+              <Toaster />
+            </AntdProvider>
           </SocketProvider>
         </LanguageProvider>
       </ReduxProvider>

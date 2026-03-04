@@ -1,41 +1,58 @@
 "use client";
 
-import { useEffect, useState, ReactNode } from "react";
-import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import PasswordChangeModal from "./PasswordChangeModal";
-import PinChangeModal from "./PinChangeModal";
+import { useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { useAuth } from "../hooks/useAuth";
+import { Spin } from "antd";
 
-export default function ProtectedRoute({ children }: { children: ReactNode }) {
+interface ProtectedRouteProps {
+  children: React.ReactNode;
+  requireAuth?: boolean;
+  redirectTo?: string;
+}
+
+export function ProtectedRoute({
+  children,
+  requireAuth = true,
+  redirectTo = "/login",
+}: ProtectedRouteProps) {
+  const { isAuthenticated, loading } = useAuth();
   const router = useRouter();
-  const [checking, setChecking] = useState(true);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const token = localStorage.getItem("access_token");
-    if (!token) {
-      router.replace(`/login?from=${window.location.pathname}`);
-    } else {
-      setChecking(false);
+    if (!loading) {
+      if (requireAuth && !isAuthenticated) {
+        // Redirect to login with return URL
+        router.push(`${redirectTo}?from=${encodeURIComponent(pathname)}`);
+      } else if (!requireAuth && isAuthenticated) {
+        // Already logged in, redirect to home
+        router.push("/iboard");
+      }
     }
-  }, [router]);
+  }, [isAuthenticated, loading, requireAuth, router, pathname, redirectTo]);
 
-  if (checking) {
+  // Show loading overlay while checking auth
+  if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-muted/40">
-        <div className="flex flex-col items-center gap-3 text-muted-foreground">
-          <Loader2 className="h-6 w-6 animate-spin" />
-          <p>Đang kiểm tra phiên đăng nhập...</p>
+      <>
+        {children}
+        <div className="fixed inset-0 bg-white/60 dark:bg-gray-900/60 backdrop-blur-[1px] flex items-center justify-center z-50">
+          <Spin size="large" />
         </div>
-    </div>
-  );
+      </>
+    );
   }
 
-  return (
-    <>
-      {children}
-      <PasswordChangeModal />
-      <PinChangeModal />
-    </>
-  );
+  // If require auth and not authenticated, don't render children
+  if (requireAuth && !isAuthenticated) {
+    return null;
+  }
+
+  // If don't require auth but authenticated, don't render children
+  if (!requireAuth && isAuthenticated) {
+    return null;
+  }
+
+  return <>{children}</>;
 }
