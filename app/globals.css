@@ -8,7 +8,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -81,12 +80,23 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  /*  */
-   --ag-background-color: #ffffff;
+  /* AG Grid Theme Variables */
+  --ag-background-color: #ffffff;
   --ag-foreground-color: #111827;
   --ag-header-background-color: #f3f4f6;
   --ag-border-color: #e5e7eb;
   --ag-row-hover-color: rgba(0, 0, 0, 0.04);
+  
+  /* AG Grid Font & Spacing */
+  --ag-font-size: 12px;
+  --ag-font-family: 'Roboto';
+  --ag-cell-horizontal-padding: 8px;
+  --ag-cell-vertical-padding: 4px;
+  --ag-row-height: 28px;
+  --ag-header-height: 32px;
+  --ag-header-font-size: 12px;
+  --ag-header-font-weight: 600;
+  --ag-line-height: 1.4;
 }
 
 :root[data-theme="dark"] {
@@ -122,12 +132,23 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 
-  /*  */
+  /* AG Grid Theme Variables */
   --ag-background-color: #020617;
   --ag-foreground-color: #e5e7eb;
   --ag-header-background-color: #020617;
   --ag-border-color: #1e293b;
   --ag-row-hover-color: rgba(255, 255, 255, 0.06);
+  
+  /* AG Grid Font & Spacing */
+  --ag-font-size: 12px;
+  --ag-font-family: 'Roboto';
+  --ag-cell-horizontal-padding: 8px;
+  --ag-cell-vertical-padding: 4px;
+  --ag-row-height: 28px;
+  --ag-header-height: 32px;
+  --ag-header-font-size: 12px;
+  --ag-header-font-weight: 600;
+  --ag-line-height: 1.4;
 }
 
 @layer base {
@@ -137,4 +158,8 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+html, body, *, *::before, *::after {
+  font-family: 'Roboto';
 }

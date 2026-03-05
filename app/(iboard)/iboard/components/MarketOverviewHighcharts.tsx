@@ -165,9 +165,8 @@ export default function MarketOverviewCardsHighcharts() {
             shadow: false,
             useHTML: true,
             padding: 4,
-            formatter: function() {
-              const point = this.point as any;
-              const val = point.y;
+            formatter: function(this: any) {
+              const val = this.y;
               const chg = val - ref;
               const pct = (chg / ref) * 100;
               const color = chg > 0 ? '#00d084' : chg < 0 ? '#ff3e5b' : '#ffc107';
@@ -267,7 +266,7 @@ export default function MarketOverviewCardsHighcharts() {
   };
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-5 gap-2 p-3 bg-background">
+    <div className="grid grid-cols-1 md:grid-cols-5 gap-2 p-3 bg-background">
       {cards.map((c) => {
         const isUp = c.change > 0;
         const isDown = c.change < 0;
