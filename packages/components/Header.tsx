@@ -1,17 +1,9 @@
 "use client";
 
-import { Avatar, Dropdown, Space, Tooltip } from "antd";
-import type { MenuProps } from "antd";
-import { UserOutlined, LogoutOutlined, SettingOutlined, GlobalOutlined, BulbOutlined } from "@ant-design/icons";
-import { useContext } from "react";
-import { ThemeContext } from "@/packages/core/Providers/ThemeProvider";
 import AccountSelect from "./AccountSelect ";
 import NotificationDropdown from "./NotificationDropdown";
-import { FontSizeDropdown } from "./FontSizeDropdown";
-import { FullScreenDropdown } from "./FullScreenDropdown";
-import { LightDark } from "./LightDark";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ProfileDropdown } from "./ProfileDropdown";
+import SettingsDrawer from "./SettingsDrawer";
 
 export default function Header() {
   return (
@@ -19,17 +11,18 @@ export default function Header() {
       <div className="text-lg font-bold text-primary">⚡ WebTemplate</div>
 
       <div className="flex items-center gap-3">
-          {/* Account Select */}
-          <AccountSelect accountList={[]} />
+        {/* Account Select */}
+        <AccountSelect accountList={[]} />
 
-          {/* Các dropdown phụ */}
-          <NotificationDropdown />
-          <FontSizeDropdown />
-          <FullScreenDropdown />
-          <LightDark />
-          <LanguageSwitcher />
-          <ProfileDropdown />
-        </div>
+        {/* Notifications */}
+        <NotificationDropdown />
+
+        {/* Settings Drawer */}
+        <SettingsDrawer />
+
+        {/* Profile */}
+        <ProfileDropdown />
+      </div>
     </header>
   );
 }

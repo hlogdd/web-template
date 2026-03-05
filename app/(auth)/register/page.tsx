@@ -39,7 +39,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 p-4">
       <Card className="w-full max-w-md shadow-xl">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-primary mb-2">⚡ WebTemplate</h1>
+          <h1 className="text-3xl font-bold text-primary mb-2"> WebTemplate</h1>
           <p className="text-muted-foreground">{t("Auth.DangKyTaiKhoanMoi")}</p>
         </div>
 

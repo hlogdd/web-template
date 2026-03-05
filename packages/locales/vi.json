@@ -37,7 +37,15 @@
     "ThongBao": "Thông báo",
     "ThongBaoChuaXem": "Thông báo chưa xem",
     "KhongCoThongBao": "Không có thông báo",
-    "ThongBaoLoi": "Thông báo lỗi"
+    "ThongBaoLoi": "Thông báo lỗi",
+    "CaiDat": "Cài đặt",
+    "GiaoDien": "Giao diện",
+    "CheDoSang": "Chế độ sáng/tối",
+    "CoChu": "Cỡ chữ",
+    "NgonNgu": "Ngôn ngữ",
+    "ChonNgonNgu": "Chọn ngôn ngữ",
+    "ManHinh": "Màn hình",
+    "ToanManHinh": "Toàn màn hình"
   },
   "Auth": {
     "DangNhap": "Đăng nhập",

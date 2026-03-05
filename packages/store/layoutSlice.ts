@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export type FontSize = "small" | "medium" | "large";
+
 export const heightMap = {
   small: 24,
   medium: 32,

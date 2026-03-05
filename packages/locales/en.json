@@ -38,7 +38,15 @@
     "ThongBao": "Notification",
     "ThongBaoChuaXem": "You have unread notifications",
     "KhongCoThongBaoMoi": "No new notifications",
-    "ThongBaoLoi": "Error notification"
+    "ThongBaoLoi": "Error notification",
+    "CaiDat": "Settings",
+    "GiaoDien": "Appearance",
+    "CheDoSang": "Light/Dark Mode",
+    "CoChu": "Font Size",
+    "NgonNgu": "Language",
+    "ChonNgonNgu": "Select Language",
+    "ManHinh": "Display",
+    "ToanManHinh": "Fullscreen"
   },
   "Auth": {
     "DangNhap": "Login",
