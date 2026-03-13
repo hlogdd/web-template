@@ -27,18 +27,19 @@ const getPriceCellClass = (params: CellClassParams) => {
   if (!params.value || !params.data) return '';
   const { tc, ceil, floor } = params.data;
   
-  if (params.value >= ceil) return '!text-purple-500 font-bold';
-  if (params.value <= floor) return '!text-cyan-500 font-bold';
-  if (params.value > tc) return '!text-green-500 font-semibold';
-  if (params.value < tc) return '!text-red-500 font-semibold';
-  return '!text-yellow-600 font-semibold';
+  if (params.value >= ceil) return 'price-ceil';
+  if (params.value <= floor) return 'price-floor';
+  if (params.value > tc) return 'price-green';
+  if (params.value < tc) return 'price-red';
+  return 'price-yellow';
 };
 
 interface StockPriceGridProps {
   rowData: any[];
+  onStockClick?: (stock: any) => void;
 }
 
-export default function StockPriceGrid({ rowData }: StockPriceGridProps) {
+export default function StockPriceGrid({ rowData, onStockClick }: StockPriceGridProps) {
   const gridRef = useRef<AgGridReact<any>>(null);
 
   const columnDefs = useMemo<ColDef[]>(() => [
@@ -47,8 +48,13 @@ export default function StockPriceGrid({ rowData }: StockPriceGridProps) {
       headerName: "Mã CK", 
       pinned: "left", 
       width: 90,
-      cellClass: "!font-bold",
-      cellStyle: { textAlign: "left", paddingLeft: "8px" }
+      cellClass: "!font-bold cursor-pointer hover:underline text-blue-500",
+      cellStyle: { textAlign: "left", paddingLeft: "8px" },
+      onCellClicked: (params: any) => {
+        if (onStockClick && params.data) {
+          onStockClick(params.data);
+        }
+      }
     },
     { 
       field: "tc", 
@@ -97,7 +103,6 @@ export default function StockPriceGrid({ rowData }: StockPriceGridProps) {
           field: "matchPrice", 
           headerName: "Giá",
           width: 85,
-          cellRenderer: "agAnimateSlideCellRenderer",
           cellClass: getPriceCellClass,
           cellStyle: { fontWeight: "bold" },
           valueFormatter: (p: ValueFormatterParams) => formatNum(p.value)
@@ -109,22 +114,6 @@ export default function StockPriceGrid({ rowData }: StockPriceGridProps) {
           cellRenderer: "agAnimateShowChangeCellRenderer",
           valueFormatter: volumeFormatter,
           cellClass: "!font-semibold"
-        },
-        {
-          field: "changePercent",
-          headerName: "%",
-          width: 75,
-          cellClass: (p: CellClassParams) => {
-            if (!p.value) return '';
-            return p.value > 0 ? "!text-green-600 !font-bold" : 
-                   p.value < 0 ? "!text-red-600 !font-bold" : 
-                   "!text-yellow-600 !font-bold";
-          },
-          valueFormatter: (p: ValueFormatterParams) => {
-            if (!p.value) return '0.00%';
-            const sign = p.value > 0 ? '+' : '';
-            return `${sign}${formatNum(p.value, 2)}%`;
-          }
         },
       ],
     },
@@ -160,14 +149,12 @@ export default function StockPriceGrid({ rowData }: StockPriceGridProps) {
           field: "high", 
           headerName: "Cao",
           width: 75,
-          cellClass: "!text-green-600 !font-semibold",
           valueFormatter: (p: ValueFormatterParams) => formatNum(p.value)
         },
         { 
           field: "low", 
           headerName: "Thấp",
           width: 75,
-          cellClass: "!text-red-600 !font-semibold",
           valueFormatter: (p: ValueFormatterParams) => formatNum(p.value)
         },
         { 
@@ -181,14 +168,12 @@ export default function StockPriceGrid({ rowData }: StockPriceGridProps) {
           headerName: "NN Mua",
           width: 85,
           valueFormatter: volumeFormatter,
-          cellClass: "!text-blue-600"
         },
         { 
           field: "room", 
           headerName: "Room",
           width: 85,
           valueFormatter: volumeFormatter,
-          cellClass: "!text-purple-600"
         },
       ],
     },
@@ -230,7 +215,7 @@ export default function StockPriceGrid({ rowData }: StockPriceGridProps) {
           rowNode.setDataValue("changePercent", (change / tc) * 100);
         }
       }
-    }, 300);
+    }, 1200);
   }, []);
 
   return (

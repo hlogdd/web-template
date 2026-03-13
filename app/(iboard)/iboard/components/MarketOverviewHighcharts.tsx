@@ -245,8 +245,8 @@ export default function MarketOverviewCardsHighcharts() {
 
     generateData();
     
-    // Update every 3 seconds
-    const interval = setInterval(generateData, 3000);
+    // Update every 5 seconds
+    const interval = setInterval(generateData, 5000);
     
     return () => { 
       isMounted = false;
@@ -266,7 +266,7 @@ export default function MarketOverviewCardsHighcharts() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-5 gap-2 p-3 bg-background">
+    <div className="grid grid-cols-1 md:grid-cols-5 gap-2 p-2 bg-background">
       {cards.map((c) => {
         const isUp = c.change > 0;
         const isDown = c.change < 0;
@@ -274,7 +274,7 @@ export default function MarketOverviewCardsHighcharts() {
         const bgColor = isUp ? 'bg-green-500/5' : isDown ? 'bg-red-500/5' : 'bg-yellow-500/5';
         
         return (
-          <div key={c.code} className={`flex flex-col p-2 rounded-lg border ${bgColor} hover:shadow-lg transition-all`}>
+          <div key={c.code} className={`flex flex-col p-2 rounded border ${bgColor} hover:shadow-lg transition-all`}>
             {/* Header - Compact */}
             <div className="flex items-start justify-between mb-1">
               <div>

@@ -18,20 +18,20 @@ export const STOCK_CATEGORIES = {
 export function generateStockData(category: keyof typeof STOCK_CATEGORIES, count: number = 30) {
   const categoryData = STOCK_CATEGORIES[category];
   const stocks = categoryData.stocks;
-  
+
   return Array.from({ length: count }).map((_, i) => {
     const code = stocks[i % stocks.length] + (i >= stocks.length ? (i - stocks.length + 1) : '');
     const tc = 10000 + Math.floor(Math.random() * 90000); // 10k - 100k
     const ceil = Math.round(tc * 1.07);
     const floor = Math.round(tc * 0.93);
     const matchPrice = tc + Math.floor(Math.random() * (tc * 0.14) - tc * 0.07); // ±7%
-    
+
     return {
       code,
       tc,
       ceil,
       floor,
-      
+
       bid3: matchPrice - 300,
       bidVol3: Math.floor(Math.random() * 500) * 100,
       bid2: matchPrice - 200,
@@ -50,13 +50,13 @@ export function generateStockData(category: keyof typeof STOCK_CATEGORIES, count
       askVol2: Math.floor(Math.random() * 500) * 100,
       ask3: matchPrice + 300,
       askVol3: Math.floor(Math.random() * 500) * 100,
-      
+
       totalVol: Math.floor(Math.random() * 10000) * 100,
       totalValue: Math.floor(Math.random() * 100000) * 1000000,
       high: matchPrice + Math.floor(Math.random() * 500),
       low: matchPrice - Math.floor(Math.random() * 500),
       avg: matchPrice,
-      
+
       foreign: Math.floor(Math.random() * 1000) * 100,
       room: Math.floor(Math.random() * 5000) * 100,
     };

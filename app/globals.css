@@ -163,3 +163,47 @@
 html, body, *, *::before, *::after {
   font-family: 'Roboto';
 }
+
+/* Dynamic AG-Grid flash colors based on price level */
+
+/* When the cell data changes (flashes), override background and text color based on the injected class */
+
+/* Ceiling (Purple) */
+.ag-cell.price-ceil { color: #a855f7 !important; font-weight: bold !important; }
+.ag-cell.price-ceil.ag-cell-data-changed, .ag-cell.price-ceil.ag-value-change-value-highlight {
+  background-color: rgba(168, 85, 247, 0.4) !important;
+  color: #a855f7 !important;
+  transition: none !important;
+}
+
+/* Floor (Cyan) */
+.ag-cell.price-floor { color: #06b6d4 !important; font-weight: bold !important; }
+.ag-cell.price-floor.ag-cell-data-changed, .ag-cell.price-floor.ag-value-change-value-highlight {
+  background-color: rgba(6, 182, 212, 0.4) !important;
+  color: #06b6d4 !important;
+  transition: none !important;
+}
+
+/* Green (Up) */
+.ag-cell.price-green { color: #22c55e !important; font-weight: 600 !important; }
+.ag-cell.price-green.ag-cell-data-changed, .ag-cell.price-green.ag-value-change-value-highlight {
+  background-color: rgba(34, 197, 94, 0.4) !important;
+  color: #22c55e !important;
+  transition: none !important;
+}
+
+/* Red (Down) */
+.ag-cell.price-red { color: #ef4444 !important; font-weight: 600 !important; }
+.ag-cell.price-red.ag-cell-data-changed, .ag-cell.price-red.ag-value-change-value-highlight {
+  background-color: rgba(239, 68, 68, 0.4) !important;
+  color: #ef4444 !important;
+  transition: none !important;
+}
+
+/* Yellow (Reference) */
+.ag-cell.price-yellow { color: #ca8a04 !important; font-weight: 600 !important; }
+.ag-cell.price-yellow.ag-cell-data-changed, .ag-cell.price-yellow.ag-value-change-value-highlight {
+  background-color: rgba(202, 138, 4, 0.4) !important;
+  color: #ca8a04 !important;
+  transition: none !important;
+}

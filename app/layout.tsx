@@ -11,8 +11,8 @@ const robotoSans = Roboto({
 
 
 export const metadata: Metadata = {
-  title: "Web Template",
-  description: "Enterprise NextJS Starter",
+  title: "MXV",
+  description: "MXV",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

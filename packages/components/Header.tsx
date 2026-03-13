@@ -8,7 +8,7 @@ import SettingsDrawer from "./SettingsDrawer";
 export default function Header() {
   return (
     <header className="h-14 flex items-center justify-between px-6 bg-card border-b">
-      <div className="text-lg font-bold text-primary">⚡ WebTemplate</div>
+      <div className="text-lg font-bold text-primary">MXV</div>
 
       <div className="flex items-center gap-3">
         {/* Account Select */}
