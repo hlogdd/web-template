@@ -10,13 +10,8 @@ import {
   updateToken,
   clearError,
 } from "../store/authSlice";
-import type { UserInfo } from "../store/authSlice";
 import { authService } from "../services/authService";
-
-interface LoginCredentials {
-  username: string;
-  password: string;
-}
+import { UserInfo, LoginCredentials } from "@/packages/types";
 
 export function useAuth() {
   const dispatch = useDispatch<AppDispatch>();

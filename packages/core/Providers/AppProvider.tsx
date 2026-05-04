@@ -15,7 +15,7 @@ export default function AppProvider({ children }: { children: React.ReactNode })
           <SocketProvider>
             <AntdProvider>
               {children}
-              <Toaster />
+              <Toaster richColors position="bottom-right" />
             </AntdProvider>
           </SocketProvider>
         </LanguageProvider>

@@ -1,10 +1,11 @@
+import { t } from "i18next";
 import { ReactNode } from "react";
 import { toast } from "sonner";
 
-export function showErrorToast(message: string, title?: string) {
+export function showErrorToast(status: string, message?: string) {
   const content: ReactNode = (
     <div className="flex flex-col">
-      <span className="font-bold text-base">{title || "Lỗi"}</span>
+      <span className="font-bold text-base">{status || "Lỗi"}: {t("ThongBao")}</span>
       <span>{message}</span>
     </div>
   );

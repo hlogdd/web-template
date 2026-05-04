@@ -1,16 +1,11 @@
-import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
+import axios, { AxiosRequestConfig } from "axios";
 import { showErrorToast } from "../helpers/toastHelpers";
+import { BlobResponse, ApiResponse } from "@/packages/types";
 
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_DOMAIN,
   withCredentials: true,
 });
-
-// Type trả về Blob
-export type BlobResponse = AxiosResponse<Blob>;
-
-// Type trả về JSON bình thường
-export type ApiResponse<T = any> = AxiosResponse<T>;
 
 // Pending mutation requests guard
 const pendingMutationRequests = new Set<string>();
@@ -76,7 +71,7 @@ export async function get<T = any>(
   params?: Record<string, any>,
   withCredentials: boolean = true,
   config?: AxiosRequestConfig
-): Promise<ApiResponse<T> | BlobResponse> {
+): Promise<ApiResponse<T>> {
   try {
     const response = await api.get(url, {
       params,
@@ -84,8 +79,7 @@ export async function get<T = any>(
       ...(config || {}),
     });
 
-    if (config?.responseType === "blob") return response as BlobResponse;
-    return response as ApiResponse<T>;
+    return response as unknown as ApiResponse<T>;
   } catch (error) {
     return Promise.reject(error);
   }
@@ -97,7 +91,7 @@ export async function create<T = any>(
   data: any,
   withCredentials: boolean = true,
   config?: AxiosRequestConfig
-): Promise<ApiResponse<T> | BlobResponse | null> {
+): Promise<ApiResponse<T> | null> {
   if (pendingMutationRequests.has(url)) {
     console.warn(`Request [${url}] đang được xử lý, bỏ qua request trùng lặp.`);
     return null;
@@ -111,8 +105,7 @@ export async function create<T = any>(
       ...(config || {}),
     });
 
-    if (config?.responseType === "blob") return response as BlobResponse;
-    return response as ApiResponse<T>;
+    return response as unknown as ApiResponse<T>;
   } catch (error) {
     return Promise.reject(error);
   } finally {

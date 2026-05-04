@@ -1,29 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-
-export interface UserInfo {
-  id: string;
-  username: string;
-  email: string;
-  fullName?: string;
-  phone?: string;
-  avatar?: string;
-  role?: string;
-  accountType?: string;
-  memberCode?: string | null;
-  brokerCode?: string | null;
-  platform?: string | null;
-  changePassword?: boolean;
-}
-
-export interface AuthState {
-  isAuthenticated: boolean;
-  user: UserInfo | null;
-  token: string | null;
-  refreshToken: string | null;
-  tokenExpiration: number | null;
-  loading: boolean;
-  error: string | null;
-}
+import { UserInfo, AuthState } from "@/packages/types";
 
 const getInitialState = (): AuthState => {
   if (typeof window === "undefined") {

@@ -7,7 +7,7 @@ import { ModuleRegistry, AllCommunityModule, PinnedRowModule } from "ag-grid-com
 import { useTranslation } from "react-i18next";
 import { ThemeContext } from "../Providers/ThemeProvider";
 import { AGLoadingOverlay } from "@/packages/components/AgLoadingOverlay";
-import { cn } from "@/lib/utils";
+import { cn } from "@/packages/lib/utils";
 
 ModuleRegistry.registerModules([AllCommunityModule, PinnedRowModule]);
 

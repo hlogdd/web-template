@@ -88,7 +88,7 @@ const BaseFormSelectAllOption: React.FC<SelectWithSelectAllOptionProps> = (props
   // === placeholder khi tag bị collapse
   const maxTagPlaceholder = () => (
     <a
-      className="flex items-center gap-2 cursor-pointer !text-foreground"
+      className="flex items-center gap-2 cursor-pointer text-foreground!"
       onClick={(e) => {
         e.preventDefault();
         // Nếu đang là ALL, bấm vào placeholder thì bỏ ALL (gửi [] đi)

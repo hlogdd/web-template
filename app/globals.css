@@ -207,3 +207,9 @@ html, body, *, *::before, *::after {
   color: #ca8a04 !important;
   transition: none !important;
 }
+
+/*  */
+.ant-form-item .ant-form-item-label>label {
+  height: auto !important;
+  line-height: 1.6 !important;
+}

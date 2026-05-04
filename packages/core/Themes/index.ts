@@ -74,6 +74,12 @@ export const AntdConfigTheme = ({ isDarkMode, fontSize }: AntdThemeProps) => {
         colorBgDefault: 'var(--popover)',
         colorText: 'var(--foreground)',
       },
+      Form: {
+        itemMarginBottom: 16,
+        verticalLabelPadding: '0 0 4px',
+        labelFontSize: 14,
+        labelHeight: 30,
+      },
     },
   }
 };

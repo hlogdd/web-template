@@ -1,35 +1,5 @@
 import { create, get, update as updateApi } from "../lib/axios";
-import type { UserInfo } from "../store/authSlice";
-
-export interface LoginCredentials {
-  username: string;
-  password: string;
-}
-
-export interface RegisterData {
-  username: string;
-  email: string;
-  password: string;
-  phone?: string;
-  fullName?: string;
-}
-
-export interface LoginResponse {
-  user: UserInfo;
-  token: string;
-  refreshToken?: string;
-  tokenExpiration?: number;
-}
-
-export interface ChangePasswordData {
-  oldPassword: string;
-  newPassword: string;
-}
-
-export interface ChangePinData {
-  oldPin: string;
-  newPin: string;
-}
+import { UserInfo, LoginCredentials, RegisterData, LoginResponse, ChangePasswordData, ChangePinData } from "@/packages/types";
 
 // Mock delay helper
 const mockDelay = (ms: number = 1000) => new Promise(resolve => setTimeout(resolve, ms));
@@ -39,30 +9,13 @@ export const authService = {
    * Login user
    */
   async login(credentials: LoginCredentials): Promise<LoginResponse> {
-    // TODO: Uncomment when API is ready
-    // const response = await create<LoginResponse>("/auth/login", credentials);
-    // return response.data;
-
-    // Mock implementation
-    await mockDelay(1500);
+    const response = await create<LoginResponse>("/auth/auth/trader/login", credentials);
     
-    // Simulate login validation
-    if (credentials.username === "admin" && credentials.password === "123456") {
-      return {
-        user: {
-          id: "1",
-          username: credentials.username,
-          email: "admin@example.com",
-          fullName: "Admin User",
-          phone: "0123456789",
-        },
-        token: "mock-jwt-token-" + Date.now(),
-        refreshToken: "mock-refresh-token-" + Date.now(),
-        tokenExpiration: Date.now() + 3600000, // 1 hour
-      };
+    if (!response || !response.data) {
+      throw new Error("Tên đăng nhập hoặc mật khẩu không đúng");
     }
-    
-    throw new Error("Tên đăng nhập hoặc mật khẩu không đúng");
+
+    return response.data;
   },
 
   /**
