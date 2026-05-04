@@ -26,6 +26,7 @@ export interface AuthState {
 export interface LoginCredentials {
   username: string;
   password: string;
+  platform?: string;
 }
 
 export interface RegisterData {
@@ -36,11 +37,22 @@ export interface RegisterData {
   fullName?: string;
 }
 
+export interface LoginResponsePayload {
+  id: string;
+  username: string;
+  email: string;
+  userRoles: any[];
+  data: string; // JWT token
+}
+
 export interface LoginResponse {
-  user: UserInfo;
-  token: string;
-  refreshToken?: string;
-  tokenExpiration?: number;
+  status: number;
+  payload: LoginResponsePayload;
+}
+
+export interface VerifyPinData {
+  PIN: string;
+  platform: string;
 }
 
 export interface ChangePasswordData {

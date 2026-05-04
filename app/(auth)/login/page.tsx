@@ -9,14 +9,21 @@ import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import BaseFormInput from "@/packages/core/BaseComponent/BaseFormInput";
 import BaseFormPassword from "@/packages/core/BaseComponent/BaseFormPassword";
+import { showErrorToast } from "@/packages/helpers/toastHelpers";
+import { VerifyPinModal } from "@/packages/components/VerifyPinModal";
+import { LoginResponsePayload } from "@/packages/types";
 
 export default function LoginPage() {
   const [form] = Form.useForm();
   const { t } = useTranslation();
-  const { login, isAuthenticated, loading, clearAuthError } = useAuth();
+  const { login, finalizeLogin, isAuthenticated, loading, clearAuthError } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [rememberMe, setRememberMe] = useState(false);
+  
+  // 2FA PIN State
+  const [isPinModalOpen, setIsPinModalOpen] = useState(false);
+  const [loginPayload, setLoginPayload] = useState<LoginResponsePayload | null>(null);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -33,22 +40,28 @@ export default function LoginPage() {
     }
   }, [form]);
 
+  const handleLoginSuccess = (username: string) => {
+    if (rememberMe) {
+      localStorage.setItem("rememberedUsername", username);
+    } else {
+      localStorage.removeItem("rememberedUsername");
+    }
+
+    const from = searchParams.get("from") || "/iboard";
+    router.push(from);
+  };
+
   const handleSubmit = async (values: { username: string; password: string }) => {
     clearAuthError();
 
     const result = await login(values);
 
-    if (result.success) {
-      if (rememberMe) {
-        localStorage.setItem("rememberedUsername", values.username);
-      } else {
-        localStorage.removeItem("rememberedUsername");
-      }
-
-      const from = searchParams.get("from") || "/iboard";
-      router.push(from);
+    if (result.success && result.data) {
+      // Giữ lại payload và mở form xác thực PIN
+      setLoginPayload(result.data.payload);
+      setIsPinModalOpen(true);
     } else {
-      // showErrorToast(result.error || t("Auth.LoiDangNhap"));
+      showErrorToast(result.error || t("Auth.LoiDangNhap"));
     }
   };
 
@@ -177,6 +190,20 @@ export default function LoginPage() {
           </Form>
         </div>
       </div>
+
+      {/* PIN Verification Modal */}
+      <VerifyPinModal
+        isOpen={isPinModalOpen}
+        onClose={() => setIsPinModalOpen(false)}
+        userId={loginPayload?.id || ""}
+        onSuccess={() => {
+          setIsPinModalOpen(false);
+          if (loginPayload) {
+            finalizeLogin(loginPayload);
+            handleLoginSuccess(loginPayload.username);
+          }
+        }}
+      />
     </div>
   );
 }

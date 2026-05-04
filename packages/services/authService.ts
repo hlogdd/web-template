@@ -1,5 +1,5 @@
 import { create, get, update as updateApi } from "../lib/axios";
-import { UserInfo, LoginCredentials, RegisterData, LoginResponse, ChangePasswordData, ChangePinData } from "@/packages/types";
+import { UserInfo, LoginCredentials, RegisterData, LoginResponse, ChangePasswordData, ChangePinData, VerifyPinData } from "@/packages/types";
 
 // Mock delay helper
 const mockDelay = (ms: number = 1000) => new Promise(resolve => setTimeout(resolve, ms));
@@ -9,10 +9,23 @@ export const authService = {
    * Login user
    */
   async login(credentials: LoginCredentials): Promise<LoginResponse> {
-    const response = await create<LoginResponse>("/auth/auth/trader/login", credentials);
+    const response = await create<LoginResponse>("/auth/auth/trader/login", { ...credentials, platform: "sat" });
     
     if (!response || !response.data) {
       throw new Error("Tên đăng nhập hoặc mật khẩu không đúng");
+    }
+
+    return response.data;
+  },
+
+  /**
+   * Verify PIN after login
+   */
+  async verifyTraderPin(id: string, data: VerifyPinData): Promise<{ status: number; message?: string }> {
+    const response = await create<{ status: number; message?: string }>(`/auth/auth/trader/verifyPIN/${id}`, data);
+    
+    if (!response || !response.data) {
+      throw new Error("Xác thực PIN thất bại");
     }
 
     return response.data;

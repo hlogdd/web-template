@@ -9,9 +9,10 @@ import {
   updateUser,
   updateToken,
   clearError,
+  setLoading,
 } from "../store/authSlice";
 import { authService } from "../services/authService";
-import { UserInfo, LoginCredentials } from "@/packages/types";
+import { LoginCredentials, UserInfo, LoginResponsePayload } from "@/packages/types";
 
 export function useAuth() {
   const dispatch = useDispatch<AppDispatch>();
@@ -24,13 +25,30 @@ export function useAuth() {
 
       const response = await authService.login(credentials);
 
-      dispatch(loginSuccess(response));
+      // 2FA Flow: We don't dispatch loginSuccess yet.
+      // Dừng trạng thái loading toàn cục để người dùng có thể nhập mã PIN
+      dispatch(clearError());
+      dispatch(setLoading(false));
       return { success: true, data: response };
     } catch (error: any) {
       const errorMessage = error?.message || "Đăng nhập thất bại";
       dispatch(loginFailure(errorMessage));
       return { success: false, error: errorMessage };
     }
+  };
+
+  const finalizeLogin = (payload: LoginResponsePayload) => {
+    // Map LoginResponsePayload to UserInfo structure expected by Redux
+    const user: UserInfo = {
+      id: payload.id,
+      username: payload.username,
+      email: payload.email,
+    };
+
+    dispatch(loginSuccess({
+      user,
+      token: payload.data, // payload.data contains the JWT token
+    }));
   };
 
   const logout = () => {
@@ -93,6 +111,7 @@ export function useAuth() {
 
     // Actions
     login,
+    finalizeLogin,
     logout,
     refreshAccessToken,
     updateUserInfo,
