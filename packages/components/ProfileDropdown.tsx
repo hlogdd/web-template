@@ -2,7 +2,6 @@
 
 import { Avatar, Dropdown, MenuProps, Typography } from "antd";
 import {
-  UserOutlined,
   LockOutlined,
   KeyOutlined,
   LogoutOutlined,
@@ -13,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import { openModalChangePass, openModalChangePin } from "../store/layoutSlice";
 import { useState, useEffect } from "react";
+import { User, User2 } from "lucide-react";
 
 export function ProfileDropdown() {
   const { t } = useTranslation();
@@ -34,7 +34,7 @@ export function ProfileDropdown() {
       key: "profile",
       label: (
         <div className="text-center py-2">
-          <Avatar size={56} icon={<UserOutlined />} src={user?.avatar} />
+          <Avatar size={56} icon={<User />} src={user?.avatar} />
           <Typography.Text strong className="block mt-2">
             {user?.username || user?.fullName || "User"}
           </Typography.Text>
@@ -83,7 +83,7 @@ export function ProfileDropdown() {
     <Dropdown menu={{ items }} placement="bottomRight" trigger={["click"]}>
       <Avatar 
         className="cursor-pointer" 
-        icon={<UserOutlined />} 
+        icon={<User2 />} 
         src={user?.avatar}
       />
     </Dropdown>

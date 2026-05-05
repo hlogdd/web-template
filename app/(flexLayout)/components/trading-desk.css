@@ -1,0 +1,64 @@
+/* FlexLayout — đồng bộ theme app (card / border / accent) */
+.trading-desk-scope .flexlayout__layout {
+  --color-text: var(--foreground);
+  --color-background: var(--card);
+  --color-base: var(--card);
+  --color-1: var(--muted);
+  --color-2: color-mix(in oklch, var(--muted) 90%, var(--foreground));
+  --color-3: color-mix(in oklch, var(--border) 75%, var(--muted));
+  --color-4: var(--border);
+  --color-5: color-mix(in oklch, var(--border) 88%, var(--foreground));
+  --color-6: color-mix(in oklch, var(--accent) 65%, var(--muted));
+  --color-icon: var(--muted-foreground);
+  --color-overflow: var(--muted-foreground);
+  --color-tabset-background: var(--card);
+  --color-tabset-background-selected: var(--muted);
+  --color-tabset-background-maximized: var(--muted);
+  --color-tabset-divider-line: var(--border);
+  --color-tabset-header-background: var(--card);
+  --color-tabset-header: var(--foreground);
+  --color-border-tab-content: var(--border);
+  --color-border-background: var(--card);
+  --color-border-divider-line: var(--border);
+  --color-tab-content: var(--background);
+  --color-tab-selected: var(--foreground);
+  --color-tab-selected-background: color-mix(in oklch, var(--accent) 35%, transparent);
+  --color-tab-unselected: var(--muted-foreground);
+  --color-tab-unselected-background: transparent;
+  --color-splitter: var(--border);
+  --color-splitter-hover: color-mix(in oklch, var(--primary) 25%, var(--border));
+  --color-splitter-drag: var(--muted-foreground);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.trading-desk-scope .flexlayout__tabset_tabbar_outer {
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 90%, transparent);
+  background: color-mix(in oklch, var(--muted) 40%, transparent);
+}
+
+.trading-desk-scope .flexlayout__tab_button {
+  border-radius: 0.375rem 0.375rem 0 0;
+  margin-inline: 2px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.trading-desk-scope .flexlayout__tab_button--selected {
+  font-weight: 600;
+}
+
+.trading-desk-scope .flexlayout__tab_button_content {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 640px) {
+  .trading-desk-scope .flexlayout__tab_button_content {
+    font-size: 13px;
+  }
+}
+
+.trading-desk-scope .flexlayout__splitter {
+  opacity: 0.85;
+}

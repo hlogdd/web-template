@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { Drawer, Button } from "antd";
-import { SettingOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { FontSizeSelector } from "./FontSizeSelector";
 import { FullScreenSwitch } from "./FullScreenSwitch";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { LanguageSelector } from "./LanguageSelector";
+import { SettingsIcon } from "lucide-react";
 
 export default function SettingsDrawer() {
   const [open, setOpen] = useState(false);
@@ -17,7 +17,7 @@ export default function SettingsDrawer() {
     <>
       <Button
         type="text"
-        icon={<SettingOutlined className="text-lg" />}
+        icon={<SettingsIcon size={20} />}
         onClick={() => setOpen(true)}
         className="flex items-center justify-center"
       />

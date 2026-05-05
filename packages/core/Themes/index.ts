@@ -1,4 +1,5 @@
 import { heightMap } from "@/packages/store/layoutSlice";
+import { Drawer } from "antd";
 
 type AntdThemeProps = {
   isDarkMode: boolean;
@@ -27,6 +28,9 @@ export const AntdConfigTheme = ({ isDarkMode, fontSize }: AntdThemeProps) => {
       boxShadow: 'none',
       controlOutline: 'var(--ring)',
       controlHeight: heightMap[fontSize] || 36,
+      paddingXS: 4,
+      padding: 8,
+      paddingLG: 16
     },
     components: {
       Button: {
@@ -79,6 +83,9 @@ export const AntdConfigTheme = ({ isDarkMode, fontSize }: AntdThemeProps) => {
         verticalLabelPadding: '0 0 4px',
         labelFontSize: 14,
         labelHeight: 30,
+      },
+      Drawer: {
+
       },
     },
   }

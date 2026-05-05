@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import BaseFormInput from "@/packages/core/BaseComponent/BaseFormInput";
 import BaseFormPassword from "@/packages/core/BaseComponent/BaseFormPassword";
-import { showErrorToast } from "@/packages/helpers/toastHelpers";
 import { VerifyPinModal } from "@/packages/components/VerifyPinModal";
 import { LoginResponsePayload } from "@/packages/types";
 
@@ -61,7 +60,7 @@ export default function LoginPage() {
       setLoginPayload(result.data.payload);
       setIsPinModalOpen(true);
     } else {
-      showErrorToast(result.error || t("Auth.LoiDangNhap"));
+      // showErrorToast(result.error || t("Auth.LoiDangNhap"));
     }
   };
 
@@ -80,8 +79,8 @@ export default function LoginPage() {
 
         {/* Content */}
         <div className="relative z-20 flex flex-col items-start justify-center p-16 xl:p-24 h-full text-white w-full">
-          <div className="mb-8 p-4 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20 inline-block shadow-2xl">
-            <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-md">
+          <div className="mb-8 p-6 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20 inline-block shadow-2xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-md mb-0!">
               MXV
             </h1>
           </div>

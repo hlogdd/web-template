@@ -196,7 +196,7 @@ export default function NotificationDropdown() {
   return (
     <Dropdown open={dropdownVisible} onOpenChange={setDropdownVisible} popupRender={() => dropdownContent}>
       <Badge count={tabBadgeCounts.unseenNoti}>
-        <Button type="text" icon={<Bell size={18} />} />
+        <Button type="text" icon={<Bell size={20} />} />
       </Badge>
     </Dropdown>
   );

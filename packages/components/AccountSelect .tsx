@@ -30,7 +30,8 @@ const AccountSelect = ({ accountList }: { accountList: { accountCode: string; ac
       value={accountCode}
       onChange={(val) => handleChangeAccountCode(val)}
       placeholder={t("Header.ChonTaiKhoan")}
-      style={{ width: 250 }}
+      style={{ width: 200 }}
+      size="large"
       suffixIcon={<ChevronDown size={16} />}
       showSearch
       filterOption={(input, option) => (option?.searchText ?? "").toLowerCase().includes(input.toLowerCase())}
